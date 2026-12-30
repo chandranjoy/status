@@ -4,43 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, follow">
-<title>OpenInfra Systems status</title>
+<meta name="theme-color" content="#0f172a">
+<title>System Status | OpenInfra Systems</title>
 <style>
-  body { margin: 0; background: #f1f5f9; color: #0f172a; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 16px; }
-  .logo { display: block; height: 64px; width: auto; margin-bottom: 24px; }
-  h1 { margin: 0; padding: 20px 24px; border-radius: 10px; background: #475569; color: #fff; font-size: 1.35rem; }
-  h1.up { background: #2b782b; }
-  h1.down { background: #b42318; }
-  ul { list-style: none; margin: 20px 0; padding: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; }
-  li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 24px; }
-  li + li { border-top: 1px solid #e2e8f0; }
+  /* Outfit: SIL Open Font License, see Outfit-OFL.txt */
+  @font-face { font-family: Outfit; font-weight: 300 800; font-display: swap; src: url(outfit-latin.woff2) format("woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { display: flex; flex-direction: column; min-height: 100vh; background: #f3f5f8; color: #0f172a; font: 1rem/1.5 Outfit, sans-serif; }
+  header { padding: 28px 20px 88px; background: #0f172a; color: #fff; }
+  .wrap { width: 100%; max-width: 760px; margin: 0 auto; }
+  .logo { display: inline-block; padding: 8px 14px; border-radius: 12px; background: #fff; }
+  .logo img { display: block; width: 159px; height: 40px; }
+  h1 { margin-top: 36px; font-size: 2.25rem; font-weight: 700; line-height: 1.2; }
+  h1 span { color: #3aa13a; }
+  #checked { margin-top: 6px; min-height: 1.5em; color: #cbd5e1; font-weight: 300; }
+  main { flex: 1; padding: 0 20px 40px; }
+  .card { margin-top: -56px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; box-shadow: 0 8px 24px rgba(15, 23, 42, .08); }
+  #summary { padding: 20px 24px; font-size: 1.2rem; font-weight: 600; }
+  ul { padding: 0; list-style: none; }
+  li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 24px; border-top: 1px solid #e2e8f0; }
   li div { min-width: 0; overflow-wrap: anywhere; }
-  a { color: #1e6bb8; }
+  li a { color: inherit; text-decoration: none; }
+  li a:hover, li a:focus-visible { color: #1e6bb8; text-decoration: underline; }
   .reason { display: block; color: #475569; font-size: .9rem; }
-  .state { flex: none; font-weight: 700; color: #475569; }
-  .state::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: currentColor; }
-  .state.up { color: #2b782b; }
-  .state.down { color: #b42318; }
-  .note { color: #475569; font-size: .9rem; }
-  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #e2e8f0; color: #5b677a; font-size: .8rem; text-align: center; }
-  footer p { margin: 4px 0; }
+  .state { flex: none; color: #475569; font-weight: 600; }
+  .state::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: #94a3b8; }
+  .up { color: #2b782b; }
+  .up::before { background: #3aa13a; }
+  .down { color: #b42318; }
+  .down::before { background: #dc2626; }
+  .note { margin-top: 16px; color: #475569; font-size: .9rem; text-align: center; }
+  footer { padding: 24px 20px; background: #0a1020; color: #94a3b8; font-size: .82rem; text-align: center; }
   footer a { color: inherit; }
 </style>
 </head>
 <body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="https://openinfrasystems.com"><img src="logo.webp" width="159" height="40" alt="OpenInfra Systems"></a>
+    <h1>System <span>Status</span></h1>
+    <p id="checked"></p>
+  </div>
+</header>
 <main>
-  <img class="logo" src="logo.png" alt="OpenInfra Systems">
-  <h1 id="summary" role="status">Loading status…</h1>
-  <ul id="checks" hidden></ul>
-  <p class="note" id="checked"></p>
-  <p class="note">Checked every 15 minutes. This page refreshes by itself.</p>
-  <noscript><p>This page needs JavaScript. The raw results are in <a href="status.json">status.json</a>.</p></noscript>
-  <footer>
-    <p>Copyright reserved © OpenInfra Systems, Tamil Nadu, India 🇮🇳</p>
-    <p><a href="https://openinfrasystems.com">https://openinfrasystems.com</a> | <a href="mailto:info@openinfrasystems.com">info@openinfrasystems.com</a> | <a href="tel:+917358222022">+91 73582 22022</a></p>
-  </footer>
+  <div class="wrap">
+    <div class="card">
+      <p id="summary" class="state" role="status">Loading…</p>
+      <ul id="checks"></ul>
+    </div>
+    <p class="note">Checked every 15 minutes. This page refreshes by itself.</p>
+    <noscript><p class="note">This page needs JavaScript. See the <a href="status.json">raw results</a>.</p></noscript>
+  </div>
 </main>
+<footer>
+  <p>Copyright reserved © OpenInfra Systems, Tamil Nadu, India 🇮🇳</p>
+  <p><a href="https://openinfrasystems.com">https://openinfrasystems.com</a></p>
+</footer>
 <script>
   const STALE_MINUTES = 45; // three missed runs
   const summary = document.getElementById("summary");
@@ -50,30 +69,29 @@
   function show(text, state) {
     // Only touch it on a change, so screen readers do not repeat it every minute.
     if (summary.textContent !== text) summary.textContent = text;
-    summary.className = state;
+    summary.className = "state " + state;
+  }
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
   }
 
   function row(check, stale) {
     const item = document.createElement("li");
     const label = document.createElement("div");
     if (check.name.startsWith("https://")) {
-      const link = document.createElement("a");
+      const link = element("a", "", check.name.slice(8));
       link.href = check.name;
-      link.textContent = check.name.slice(8);
       label.append(link);
     } else {
-      label.append(check.name + " (server)");
+      label.append(check.name);
     }
-    if (!check.up) {
-      const reason = document.createElement("span");
-      reason.className = "reason";
-      reason.textContent = check.reason;
-      label.append(reason);
-    }
-    const state = document.createElement("span");
-    state.className = "state " + (stale ? "" : check.up ? "up" : "down");
-    state.textContent = (stale ? "Last seen " : "") + (check.up ? "Up" : "Down");
-    item.append(label, state);
+    if (!check.up && !stale) label.append(element("span", "reason", check.reason));
+    const state = stale ? "unknown" : check.up ? "up" : "down";
+    item.append(label, element("span", "state " + state, state.toUpperCase()));
     return item;
   }
 
@@ -88,15 +106,14 @@
       const down = status.checks.filter((check) => !check.up).length;
 
       list.replaceChildren(...status.checks.map((check) => row(check, stale)));
-      list.hidden = false;
-      checked.textContent = `Last checked ${time.toLocaleString()} (${minutes} min ago)`;
-      if (stale) show("Current status unknown: checks have stopped", "");
-      else if (down) show(`${down} of ${status.checks.length} down`, "down");
-      else show("All systems up", "up");
+      checked.textContent = `Last checked ${time.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })} (${minutes} min ago)`;
+      if (stale) show("Status unknown: checks have stopped", "");
+      else if (down) show(`${down} of ${status.checks.length} DOWN`, "down");
+      else show("All systems UP", "up");
     } catch (error) {
-      list.hidden = true;
+      list.replaceChildren();
       checked.textContent = "";
-      show("Current status unknown: results could not be loaded", "");
+      show("Status unknown: results could not be loaded", "");
     }
   }
 
