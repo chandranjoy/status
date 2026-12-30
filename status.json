@@ -1,8 +1,8 @@
 {
-  "checked": "2026-12-30T12:30:41Z",
+  "checked": "2026-12-30T12:45:28Z",
   "checks": [
     {
-      "name": "oisserver.openinfrasystems.com",
+      "name": "OIS Server",
       "up": true,
       "reason": ""
     },
