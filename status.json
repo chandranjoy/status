@@ -1,0 +1,40 @@
+{
+  "checked": "2026-12-30T09:14:00Z",
+  "checks": [
+    {
+      "name": "oisserver.openinfrasystems.com",
+      "up": true,
+      "reason": ""
+    },
+    {
+      "name": "https://openinfrasystems.com",
+      "up": true,
+      "reason": ""
+    },
+    {
+      "name": "https://dnsresolver.openinfrasystems.com",
+      "up": true,
+      "reason": ""
+    },
+    {
+      "name": "https://send.openinfrasystems.com",
+      "up": true,
+      "reason": ""
+    },
+    {
+      "name": "https://secrets.openinfrasystems.com",
+      "up": true,
+      "reason": ""
+    },
+    {
+      "name": "https://samdesignscbe.com",
+      "up": true,
+      "reason": ""
+    },
+    {
+      "name": "https://millenniabuildersindia.com",
+      "up": true,
+      "reason": ""
+    }
+  ]
+}

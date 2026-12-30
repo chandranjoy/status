@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>OpenInfra Systems status</title>
+<style>
+  body { margin: 0; background: #f1f5f9; color: #0f172a; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px; }
+  .logo { display: block; height: 64px; width: auto; margin-bottom: 24px; }
+  h1 { margin: 0; padding: 20px 24px; border-radius: 10px; background: #475569; color: #fff; font-size: 1.35rem; }
+  h1.up { background: #2b782b; }
+  h1.down { background: #b42318; }
+  ul { list-style: none; margin: 20px 0; padding: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; }
+  li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 24px; }
+  li + li { border-top: 1px solid #e2e8f0; }
+  li div { min-width: 0; overflow-wrap: anywhere; }
+  a { color: #1e6bb8; }
+  .reason { display: block; color: #475569; font-size: .9rem; }
+  .state { flex: none; font-weight: 700; color: #475569; }
+  .state::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: currentColor; }
+  .state.up { color: #2b782b; }
+  .state.down { color: #b42318; }
+  .note { color: #475569; font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="OpenInfra Systems">
+  <h1 id="summary" role="status">Loading status…</h1>
+  <ul id="checks" hidden></ul>
+  <p class="note" id="checked"></p>
+  <p class="note">Checked every 15 minutes. This page refreshes by itself.</p>
+  <noscript><p>This page needs JavaScript. The raw results are in <a href="status.json">status.json</a>.</p></noscript>
+</main>
+<script>
+  const STALE_MINUTES = 45; // three missed runs
+  const summary = document.getElementById("summary");
+  const list = document.getElementById("checks");
+  const checked = document.getElementById("checked");
+
+  function show(text, state) {
+    // Only touch it on a change, so screen readers do not repeat it every minute.
+    if (summary.textContent !== text) summary.textContent = text;
+    summary.className = state;
+  }
+
+  function row(check, stale) {
+    const item = document.createElement("li");
+    const label = document.createElement("div");
+    if (check.name.startsWith("https://")) {
+      const link = document.createElement("a");
+      link.href = check.name;
+      link.textContent = check.name.slice(8);
+      label.append(link);
+    } else {
+      label.append(check.name + " (server)");
+    }
+    if (!check.up) {
+      const reason = document.createElement("span");
+      reason.className = "reason";
+      reason.textContent = check.reason;
+      label.append(reason);
+    }
+    const state = document.createElement("span");
+    state.className = "state " + (stale ? "" : check.up ? "up" : "down");
+    state.textContent = (stale ? "Last seen " : "") + (check.up ? "Up" : "Down");
+    item.append(label, state);
+    return item;
+  }
+
+  async function refresh() {
+    try {
+      const response = await fetch("status.json?t=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const status = await response.json();
+      const time = new Date(status.checked);
+      const minutes = Math.max(0, Math.round((Date.now() - time) / 60000));
+      const stale = minutes > STALE_MINUTES;
+      const down = status.checks.filter((check) => !check.up).length;
+
+      list.replaceChildren(...status.checks.map((check) => row(check, stale)));
+      list.hidden = false;
+      checked.textContent = `Last checked ${time.toLocaleString()} (${minutes} min ago)`;
+      if (stale) show("Current status unknown: checks have stopped", "");
+      else if (down) show(`${down} of ${status.checks.length} down`, "down");
+      else show("All systems up", "up");
+    } catch (error) {
+      list.hidden = true;
+      checked.textContent = "";
+      show("Current status unknown: results could not be loaded", "");
+    }
+  }
+
+  refresh();
+  setInterval(refresh, 60000);
+</script>
+</body>
+</html>
