@@ -63,7 +63,11 @@
 </footer>
 <script>
   const STALE_MINUTES = 45; // three missed runs
-  const SERVER_LABEL = "OIS Server - FR 🇫🇷";
+  // Checks that are not websites: [icon, label]. Others show their own name.
+  const OTHERS = {
+    "OIS Server": ["🐧", "OIS Server - FR 🇫🇷"],
+    "Contact form": ["✉️", "Contact form"],
+  };
   const TOOLS = ["dnsresolver.openinfrasystems.com", "send.openinfrasystems.com", "secrets.openinfrasystems.com"];
   const summary = document.getElementById("summary");
   const list = document.getElementById("checks");
@@ -87,7 +91,8 @@
     const label = document.createElement("div");
     const isSite = check.name.startsWith("https://");
     const host = check.name.replace("https://", "");
-    const icon = element("span", "icon", !isSite ? "🐧" : TOOLS.includes(host) ? "🛠️" : "🌍");
+    const [otherIcon, otherLabel] = OTHERS[check.name] || ["⚙️", check.name];
+    const icon = element("span", "icon", !isSite ? otherIcon : TOOLS.includes(host) ? "🛠️" : "🌍");
     icon.setAttribute("aria-hidden", "true");
     label.append(icon);
     if (isSite) {
@@ -95,7 +100,7 @@
       link.href = check.name;
       label.append(link);
     } else {
-      label.append(SERVER_LABEL);
+      label.append(otherLabel);
     }
     if (!check.up && !stale) label.append(element("span", "reason", check.reason));
     const state = stale ? "unknown" : check.up ? "up" : "down";
